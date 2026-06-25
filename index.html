@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Minesweeper</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="canvas"></canvas>
+
+      <div id="hud">
+        <h1>3D Minesweeper</h1>
+
+        <section class="settings">
+          <h2>게임 설정</h2>
+          <label class="field">
+            <span>큐브 크기 (N³)</span>
+            <input type="number" id="grid-size" min="3" max="10" value="5" />
+          </label>
+          <label class="field">
+            <span>지뢰 개수</span>
+            <input type="number" id="mine-count" min="1" value="15" />
+          </label>
+        </section>
+
+        <section class="slicing">
+          <h2>분해 보기</h2>
+          <p class="slice-hint">Q/W · A/S · Z/X 키 또는 슬라이더 — 레이어 사이 틈 벌리기</p>
+          <label class="slice-field">
+            <span>X축 <kbd>Q</kbd>/<kbd>W</kbd></span>
+            <input type="range" id="slice-x" min="-1" max="4" value="-1" />
+            <span class="slice-value" id="slice-x-val">-1</span>
+          </label>
+          <label class="slice-field">
+            <span>Y축 <kbd>A</kbd>/<kbd>S</kbd></span>
+            <input type="range" id="slice-y" min="-1" max="4" value="-1" />
+            <span class="slice-value" id="slice-y-val">-1</span>
+          </label>
+          <label class="slice-field">
+            <span>Z축 <kbd>Z</kbd>/<kbd>X</kbd></span>
+            <input type="range" id="slice-z" min="-1" max="4" value="-1" />
+            <span class="slice-value" id="slice-z-val">-1</span>
+          </label>
+        </section>
+
+        <p id="status">탭/좌클릭: 열기 · 길게누르기/우클릭: 깃발 · 열린칸 우클릭/더블탭: 퀵오픈 · Q/W·A/S·Z/X 분해</p>
+        <div class="stats">
+          <span id="mine-stat">지뢰: 15</span>
+          <span id="flag-count">깃발: 0</span>
+        </div>
+        <button id="reset-btn" type="button">새 게임</button>
+
+        <section class="legend">
+          <h2>지뢰 단서 색상 (6방향)</h2>
+          <div class="legend-grid">
+            <div class="legend-item"><span class="legend-swatch" style="background:#e0e0e0"></span><span>0</span></div>
+            <div class="legend-item"><span class="legend-swatch" style="background:#0000ff"></span><span>1</span></div>
+            <div class="legend-item"><span class="legend-swatch" style="background:#008000"></span><span>2</span></div>
+            <div class="legend-item"><span class="legend-swatch" style="background:#ff0000"></span><span>3</span></div>
+            <div class="legend-item"><span class="legend-swatch" style="background:#000080"></span><span>4</span></div>
+            <div class="legend-item"><span class="legend-swatch legend-warn" style="background:#ff1493"></span><span>5</span></div>
+            <div class="legend-item"><span class="legend-swatch legend-danger" style="background:#8b0000"></span><span>6</span></div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

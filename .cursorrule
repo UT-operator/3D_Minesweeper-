@@ -1,0 +1,18 @@
+# 3D Continuous Minesweeper Project Rules
+
+## Tech Stack
+- Vanilla JavaScript (ES6+), HTML5, CSS3
+- Three.js (WebGL 3D Rendering)
+- Vite (Local Dev Server & Bundling)
+
+## Core Development Philosophy
+1. **Extreme Optimization:** - 3D 블록 렌더링 시 반드시 `InstancedMesh`를 사용하여 Draw Call을 최소화할 것.
+   - 26방향 인접 블록 탐색(Flood Fill) 시, 중복 계산을 피하고 재귀 호출 깊이를 제어하여 브라우저 메인 스레드 블로킹을 방지할 것.
+   - 고사양 태블릿 및 모바일 기기에서도 프레임 드랍 없이 60fps를 유지하도록 설계할 것.
+2. **Memory Management:**
+   - 씬(Scene)에서 객체가 제거되거나 재시작될 때, Three.js의 `dispose()` 메서드를 철저히 호출하여 메모리 누수(Memory Leak)를 방지할 것.
+3. **UX & Camera Controls:**
+   - 루빅스 큐브처럼 전체 덩어리를 외부에서 관찰하는 형태.
+   - `OrbitControls`를 조율하여 회전, 줌, 패닝이 직관적이고 부드럽게 작동하도록 설정.
+4. **Code Structure:**
+   - `main.js`에 모든 코드를 몰아넣지 말고, 로직(GameLogic.js), 렌더링(Renderer.js), 상호작용(InputHandler.js) 등으로 모듈화할 것.
